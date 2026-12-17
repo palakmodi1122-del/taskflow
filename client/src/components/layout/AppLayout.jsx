@@ -3,14 +3,15 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useRealtime } from '../../hooks/useRealtime';
-import { Avatar, RoleBadge } from '../ui';
+import { Avatar, RoleBadge, ThemeToggle } from '../ui';
+import { CheckSquareIcon, DashboardIcon, FolderIcon, LogoMark, LogoutIcon, MenuIcon, UserIcon, UsersIcon } from '../ui/icons';
 
 const NAV = [
-  { to: '/dashboard', label: 'Dashboard', icon: '◧' },
-  { to: '/projects', label: 'Projects', icon: '▤' },
-  { to: '/my-tasks', label: 'My Tasks', icon: '✓' },
-  { to: '/team', label: 'Team', icon: '◎', managerOnly: true },
-  { to: '/profile', label: 'Profile', icon: '☺' },
+  { to: '/dashboard', label: 'Dashboard', Icon: DashboardIcon },
+  { to: '/projects', label: 'Projects', Icon: FolderIcon },
+  { to: '/my-tasks', label: 'My Tasks', Icon: CheckSquareIcon },
+  { to: '/team', label: 'Team', Icon: UsersIcon, managerOnly: true },
+  { to: '/profile', label: 'Profile', Icon: UserIcon },
 ];
 
 export default function AppLayout() {
@@ -37,12 +38,17 @@ export default function AppLayout() {
       </a>
       <aside className="sidebar" aria-label="Main navigation">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">✓</span> TaskFlow
+          <LogoMark size={32} />
+          <span>TaskFlow</span>
+          <ThemeToggle className="brand-toggle" />
         </div>
+        <p className="nav-section">Workspace</p>
         <nav>
           {NAV.filter((n) => !n.managerOnly || isManager).map((n) => (
             <NavLink key={n.to} to={n.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              <span className="nav-icon" aria-hidden="true">{n.icon}</span>
+              <span className="nav-icon">
+                <n.Icon />
+              </span>
               {n.label}
             </NavLink>
           ))}
@@ -56,7 +62,8 @@ export default function AppLayout() {
             </div>
           </div>
           <button type="button" className="btn btn-ghost btn-sm btn-block" onClick={handleLogout}>
-            Log out
+            <LogoutIcon size={16} />
+            <span>Log out</span>
           </button>
         </div>
       </aside>
@@ -65,9 +72,12 @@ export default function AppLayout() {
       <div className="main-col">
         <header className="topbar">
           <button type="button" className="icon-btn menu-btn" aria-label="Open menu" onClick={() => setOpen((o) => !o)}>
-            ☰
+            <MenuIcon size={20} />
           </button>
-          <span className="topbar-brand">TaskFlow</span>
+          <span className="topbar-brand">
+            <LogoMark size={26} /> TaskFlow
+          </span>
+          <ThemeToggle />
           <div className="topbar-user">
             <Avatar user={user} size={30} />
           </div>

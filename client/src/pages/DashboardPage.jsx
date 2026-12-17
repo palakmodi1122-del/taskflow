@@ -5,12 +5,20 @@ import { useAuth } from '../context/AuthContext';
 import { useRealtime } from '../hooks/useRealtime';
 import { formatDate, timeAgo } from '../utils/format';
 import { ACTIVITY_LABELS, PRIORITIES, TASK_STATUSES } from '../utils/constants';
+import { AlertIcon, CheckSquareIcon, FolderIcon, ActivityIcon } from '../components/ui/icons';
 import { AsyncContent, Card, EmptyState, ErrorState, PageHeader, PriorityBadge, SkeletonRows, StatusBadge, Avatar } from '../components/ui';
 
-function StatCard({ label, value, tone, to }) {
+function StatCard({ label, value, tone, to, Icon }) {
   const body = (
     <>
-      <span className="stat-label">{label}</span>
+      <span className="stat-top">
+        <span className="stat-label">{label}</span>
+        {Icon && (
+          <span className="stat-icon">
+            <Icon size={18} />
+          </span>
+        )}
+      </span>
       <span className="stat-value">{value}</span>
     </>
   );
@@ -71,10 +79,10 @@ export default function DashboardPage() {
           Array.from({ length: 4 }, (_, i) => <div key={i} className="stat-card skeleton" />)
         ) : (
           <>
-            <StatCard label="Total projects" value={data.cards.totalProjects} tone="indigo" to="/projects" />
-            <StatCard label="Active projects" value={data.cards.activeProjects} tone="green" to="/projects?status=Active" />
-            <StatCard label="My open tasks" value={data.cards.myOpenTasks} tone="amber" to="/my-tasks" />
-            <StatCard label="My overdue tasks" value={data.cards.overdueTasks} tone="red" to="/my-tasks?overdue=true" />
+            <StatCard label="Total projects" value={data.cards.totalProjects} tone="indigo" to="/projects" Icon={FolderIcon} />
+            <StatCard label="Active projects" value={data.cards.activeProjects} tone="green" to="/projects?status=Active" Icon={ActivityIcon} />
+            <StatCard label="My open tasks" value={data.cards.myOpenTasks} tone="amber" to="/my-tasks" Icon={CheckSquareIcon} />
+            <StatCard label="My overdue tasks" value={data.cards.overdueTasks} tone="red" to="/my-tasks?overdue=true" Icon={AlertIcon} />
           </>
         )}
       </div>

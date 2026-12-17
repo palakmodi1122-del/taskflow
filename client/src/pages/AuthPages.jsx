@@ -5,7 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useAuth } from '../context/AuthContext';
 import { applyServerErrors, parseApiError } from '../api/client';
 import { loginSchema, registerSchema } from '../utils/schemas';
-import { Button, Input } from '../components/ui';
+import { Button, Input, ThemeToggle } from '../components/ui';
+import { LogoMark } from '../components/ui/icons';
 import SocialButtons from '../components/auth/SocialButtons';
 
 function AuthShell({ title, subtitle, children, footer }) {
@@ -13,7 +14,9 @@ function AuthShell({ title, subtitle, children, footer }) {
     <div className="auth-page">
       <div className="auth-panel">
         <div className="brand auth-brand">
-          <span className="brand-mark" aria-hidden="true">✓</span> TaskFlow
+          <LogoMark size={34} />
+          <span>TaskFlow</span>
+          <ThemeToggle className="brand-toggle" />
         </div>
         <h1>{title}</h1>
         <p className="muted">{subtitle}</p>
@@ -22,6 +25,7 @@ function AuthShell({ title, subtitle, children, footer }) {
       </div>
       <div className="auth-art" aria-hidden="true">
         <div className="auth-art-inner">
+          <span className="auth-eyebrow">Team project management</span>
           <h2>Plan. Assign. Ship.</h2>
           <p>Projects, tasks and your whole team in one place — with a clear workflow from Todo to Completed.</p>
           <ul>
@@ -29,6 +33,22 @@ function AuthShell({ title, subtitle, children, footer }) {
             <li>Role-based access for Admins, Managers and Members</li>
             <li>Comments and a full activity history</li>
           </ul>
+          <div className="auth-preview">
+            <div className="auth-preview-col">
+              <span className="auth-preview-head"><i className="dot" /> Todo</span>
+              <span className="auth-preview-card" />
+              <span className="auth-preview-card short" />
+            </div>
+            <div className="auth-preview-col">
+              <span className="auth-preview-head"><i className="dot dot-in-progress" /> In progress</span>
+              <span className="auth-preview-card" />
+            </div>
+            <div className="auth-preview-col">
+              <span className="auth-preview-head"><i className="dot dot-completed" /> Done</span>
+              <span className="auth-preview-card short" />
+              <span className="auth-preview-card" />
+            </div>
+          </div>
         </div>
       </div>
     </div>

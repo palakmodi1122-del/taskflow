@@ -1,5 +1,7 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
 import { initials, slugClass } from '../../utils/format';
+import { useTheme } from '../../context/ThemeContext';
+import { AlertIcon, MoonIcon, SunIcon } from './icons';
 
 /* ---------------------------------------------------------------- Buttons */
 
@@ -193,7 +195,7 @@ export function EmptyState({ title = 'Nothing here yet', message, action, icon =
 export function ErrorState({ error, onRetry, title = 'Something went wrong' }) {
   return (
     <div className="state state-error" role="alert">
-      <div className="state-icon" aria-hidden="true">⚠️</div>
+      <div className="state-icon state-icon-error" aria-hidden="true"><AlertIcon size={26} /></div>
       <h3>{error?.status === 403 ? 'Access denied' : error?.status === 404 ? 'Not found' : title}</h3>
       <p className="muted">{error?.message || 'Please try again.'}</p>
       {onRetry && error?.status !== 403 && error?.status !== 404 && (
@@ -298,5 +300,23 @@ export function ConfirmDialog({ open, title = 'Are you sure?', message, confirmL
     >
       <p>{message}</p>
     </Modal>
+  );
+}
+
+/* ---------------------------------------------------------------- Theme */
+
+export function ThemeToggle({ className = '' }) {
+  const { theme, toggle } = useTheme();
+  const dark = theme === 'dark';
+  return (
+    <button
+      type="button"
+      className={`icon-btn theme-toggle ${className}`}
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={dark ? 'Light theme' : 'Dark theme'}
+    >
+      {dark ? <SunIcon /> : <MoonIcon />}
+    </button>
   );
 }
