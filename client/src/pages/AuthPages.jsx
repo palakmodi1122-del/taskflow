@@ -9,47 +9,52 @@ import { Button, Input, ThemeToggle } from '../components/ui';
 import { LogoMark } from '../components/ui/icons';
 import SocialButtons from '../components/auth/SocialButtons';
 
+const HIGHLIGHTS = [
+  { n: '01', title: 'Board view', text: 'Drag work from Todo to Completed.' },
+  { n: '02', title: 'Roles', text: 'Admins, Managers and Members each see the right things.' },
+  { n: '03', title: 'History', text: 'Every comment and change is kept.' },
+];
+
 function AuthShell({ title, subtitle, children, footer }) {
   return (
     <div className="auth-page">
-      <div className="auth-panel">
-        <div className="brand auth-brand">
-          <LogoMark size={34} />
+      <header className="auth-top">
+        <span className="wordmark">
+          <LogoMark size={30} />
           <span>TaskFlow</span>
-          <ThemeToggle className="brand-toggle" />
-        </div>
-        <h1>{title}</h1>
-        <p className="muted">{subtitle}</p>
-        {children}
-        <p className="auth-footer">{footer}</p>
-      </div>
-      <div className="auth-art" aria-hidden="true">
-        <div className="auth-art-inner">
-          <span className="auth-eyebrow">Team project management</span>
-          <h2>Plan. Assign. Ship.</h2>
-          <p>Projects, tasks and your whole team in one place — with a clear workflow from Todo to Completed.</p>
-          <ul>
-            <li>Kanban board with drag and drop</li>
-            <li>Role-based access for Admins, Managers and Members</li>
-            <li>Comments and a full activity history</li>
-          </ul>
-          <div className="auth-preview">
-            <div className="auth-preview-col">
-              <span className="auth-preview-head"><i className="dot" /> Todo</span>
-              <span className="auth-preview-card" />
-              <span className="auth-preview-card short" />
-            </div>
-            <div className="auth-preview-col">
-              <span className="auth-preview-head"><i className="dot dot-in-progress" /> In progress</span>
-              <span className="auth-preview-card" />
-            </div>
-            <div className="auth-preview-col">
-              <span className="auth-preview-head"><i className="dot dot-completed" /> Done</span>
-              <span className="auth-preview-card short" />
-              <span className="auth-preview-card" />
-            </div>
-          </div>
-        </div>
+        </span>
+        <ThemeToggle />
+      </header>
+
+      <div className="auth-body">
+        <section className="auth-intro" aria-hidden="true">
+          <p className="auth-kicker">Work, in order.</p>
+          <h2>
+            Every project.
+            <br />
+            Every task.
+            <br />
+            <span className="auth-highlight">One clear board.</span>
+          </h2>
+          <ol className="auth-points">
+            {HIGHLIGHTS.map((h) => (
+              <li key={h.n}>
+                <span className="auth-point-n">{h.n}</span>
+                <div>
+                  <strong>{h.title}</strong>
+                  <span>{h.text}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="auth-card">
+          <h1>{title}</h1>
+          <p className="muted">{subtitle}</p>
+          {children}
+          <p className="auth-footer">{footer}</p>
+        </section>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ export function ThemeProvider({ children }) {
     const root = document.documentElement;
     root.dataset.theme = theme;
     root.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0e1016' : '#f6f7fb');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0d1311' : '#f4f1ea');
   }, [theme]);
 
   // Follow the OS setting until the user picks a theme explicitly.

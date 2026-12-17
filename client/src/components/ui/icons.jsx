@@ -96,11 +96,13 @@ export const ActivityIcon = (p) => (
   </Svg>
 );
 
-/** The TaskFlow logo mark. */
+/** The TaskFlow logo mark: three staggered bars, like cards moving across a board. */
 export const LogoMark = ({ size = 32 }) => (
   <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
-    <Svg size={size * 0.58} strokeWidth="2.6">
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
-    </Svg>
+    <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2" y="3" width="11" height="4.5" rx="2.25" fill="currentColor" />
+      <rect x="6.5" y="9.75" width="11" height="4.5" rx="2.25" fill="currentColor" opacity="0.8" />
+      <rect x="11" y="16.5" width="11" height="4.5" rx="2.25" fill="currentColor" opacity="0.6" />
+    </svg>
   </span>
 );
